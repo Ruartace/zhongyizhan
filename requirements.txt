@@ -1,0 +1,9 @@
+asgiref==3.8.1
+Django==3.2.25
+django-cors-headers==4.0.0
+djangorestframework==3.14.0
+PyMySQL==1.1.2
+pytz==2025.2
+sqlparse==0.5.4
+tzdata==2025.3
+openpyxl
