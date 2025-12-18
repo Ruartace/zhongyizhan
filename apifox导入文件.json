@@ -1,0 +1,350 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Workshop APIs",
+    "version": "1.0.0",
+    "description": "中艺展工作坊相关API接口文档"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000",
+      "description": "本地开发服务器"
+    }
+  ],
+  "paths": {
+    "/applications/": {
+      "get": {
+        "summary": "获取报名主表列表",
+        "description": "获取所有报名主表的列表",
+        "tags": ["报名主表"],
+        "responses": {
+          "200": {
+            "description": "成功获取报名主表列表"
+          }
+        }
+      }
+    },
+    "/applications/{pk}/": {
+      "get": {
+        "summary": "获取报名主表详情",
+        "description": "根据主键获取单个报名主表的详情",
+        "tags": ["报名主表"],
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "报名主表的主键ID",
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功获取报名主表详情"
+          },
+          "404": {
+            "description": "报名主表未找到"
+          }
+        }
+      }
+    },"/applications/{pk}/submit/": {
+      "post": {
+        "summary": "提交报名",
+        "description": "提交指定报名主表的报名信息",
+        "tags": ["报名主表"],
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "报名主表的主键ID",
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "description": "报名提交数据",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "submission_data": {
+                    "type": "string",
+                    "description": "具体的报名数据，例如JSON格式的字符串"
+                  }
+                },
+                "example": {
+                  "submission_data": "{\"title\": \"我的作品\", \"category\": \"绘画\"}"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "报名提交成功"
+          },
+          "400": {
+            "description": "请求数据无效"
+          }
+        }
+      }
+    },
+    "/participant/{submission_id}/add-teacher/": {
+      "post": {
+        "summary": "添加教师参与者",
+        "description": "为指定报名添加教师参与者",
+        "tags": ["参赛人员"],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "报名主表的ID",
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "description": "教师参与者数据",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "教师姓名"
+                  },
+                  "id_card": {
+                    "type": "string",
+                    "description": "教师身份证号"
+                  },
+                  "contact_info": {
+                    "type": "string",
+                    "description": "联系方式"
+                  }
+                },
+                "example": {
+                  "name": "张老师",
+                  "id_card": "12345678901234567X",
+                  "contact_info": "13800138000"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "教师参与者添加成功"
+          },
+          "400": {
+            "description": "请求数据无效"
+          }
+        }
+      }
+    },
+    "/participant/{submission_id}/add-student/": {
+      "post": {
+        "summary": "添加学生参与者",
+        "description": "为指定报名添加学生参与者",
+        "tags": ["参赛人员"],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "报名主表的ID",
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "description": "学生参与者数据",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "学生姓名"
+                  },
+                  "age": {
+                    "type": "integer",
+                    "description": "学生年龄"
+                  },
+                  "grade": {
+                    "type": "string",
+                    "description": "学生年级"
+                  },
+                  "parent_contact": {
+                    "type": "string",
+                    "description": "家长联系方式"
+                  }
+                },
+                "example": {
+                  "name": "小明",
+                  "age": 10,
+                  "grade": "五年级",
+                  "parent_contact": "13912345678"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "学生参与者添加成功"
+          },
+          "400": {
+            "description": "请求数据无效"
+          }
+        }
+      }
+    },
+    "/participants/teacher/{teacher_id}/": {
+      "delete": {
+        "summary": "删除教师参与者",
+        "description": "删除指定的教师参与者",
+        "tags": ["参赛人员"],
+        "parameters": [
+          {
+            "name": "teacher_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "教师参与者的ID",
+            "example": 1
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "教师参与者删除成功"
+          },
+          "404": {
+            "description": "教师参与者未找到"
+          }
+        }
+      }
+    },
+    "/participants/student/{student_id}/": {
+      "delete": {
+        "summary": "删除学生参与者",
+        "description": "删除指定的学生参与者",
+        "tags": ["参赛人员"],
+        "parameters": [
+          {
+            "name": "student_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "学生参与者的ID",
+            "example": 101
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "学生参与者删除成功"
+          },
+          "404": {
+            "description": "学生参与者未找到"
+          }
+        }
+      }
+    },
+    "/participants/teachers/batch-delete/": {
+      "delete": {
+        "summary": "批量删除教师参与者",
+        "description": "批量删除教师参与者",
+        "tags": ["参赛人员"],
+        "requestBody": {
+          "description": "要删除的教师ID列表",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "teacher_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "教师参与者ID的列表"
+                  }
+                },
+                "example": {
+                  "teacher_ids": [1, 2, 3]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "教师参与者批量删除成功"
+          },
+          "400": {
+            "description": "请求数据无效"
+          }
+        }
+      }
+    },
+    "/participants/students/batch-delete/": {
+      "delete": {
+        "summary": "批量删除学生参与者",
+        "description": "批量删除学生参与者",
+        "tags": ["参赛人员"],
+        "requestBody": {
+          "description": "要删除的学生ID列表",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "student_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "学生参与者ID的列表"
+                  }
+                },
+                "example": {
+                  "student_ids": [101, 102, 103]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "学生参与者批量删除成功"
+          },
+          "400": {
+            "description": "请求数据无效"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "performance_form_id": 1,
+  "group_id": 2,
+  "title": "更新后的声乐作品草稿",
+  "description": "这是更新后的作品描述",
+  "duration_minutes": 4,
+  "duration_seconds": 30,
+  "contact_name": "更新后的联系人姓名",
+  "contact_phone": "13700137000",
+  "contact_address": "更新后的联系地址",
+  "performer_count": 2,
+  "has_read_terms": true,
+  "participants": [
+    {
+      "role": "performer",
+      "name": "张三",
+      "id_card": "110101199001011234",
+      "ethnicity": "汉族",
+      "age": 25,
+      "gender": "male",
+      "grade": "高级",
+      "student_id": "2020001",
+      "contact": "13900139000"
+    },
+    {
+      "role": "accompanist",
+      "name": "李四",
+      "id_card": "110101199102022345",
+      "ethnicity": "汉族",
+      "age": 24,
+      "gender": "female",
+      "grade": "中级",
+      "student_id": "2020002",
+      "contact": "13600136000"
+    }
+  ]
+}

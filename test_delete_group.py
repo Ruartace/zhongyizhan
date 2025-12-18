@@ -1,0 +1,51 @@
+import requests
+import json
+
+# 测试删除组别的接口
+def test_delete_group():
+    print("测试删除组别的接口...")
+    
+    # 首先登录获取token
+    login_url = "http://127.0.0.1:8000/users/login/"
+    login_data = {
+        "account": "admin2",
+        "password": "password"  # 假设密码是password
+    }
+    
+    print(f"登录请求: POST {login_url}")
+    login_response = requests.post(login_url, json=login_data)
+    print(f"登录状态码: {login_response.status_code}")
+    
+    if login_response.status_code != 200:
+        print(f"登录失败: {login_response.text}")
+        return
+    
+    login_result = login_response.json()
+    token = login_result.get("data", {}).get("token")
+    if not token:
+        print("获取token失败")
+        return
+    
+    print(f"获取到的token: {token}")
+    
+    # 测试删除组别的接口 - 使用正确的URL格式（带破折号）
+    delete_url = "http://127.0.0.1:8000/competition-configs/admin/group-categories/delete/"
+    headers = {
+        "Authorization": f"Token {token}",
+        "Content-Type": "application/json"
+    }
+    
+    # 删除数据 - 注意：请确保测试使用的ID是存在且未被使用的组别
+    delete_data = {
+        "id": 1  # 请根据实际情况修改ID
+    }
+    
+    print(f"删除组别请求: DELETE {delete_url}")
+    print(f"请求数据: {json.dumps(delete_data, ensure_ascii=False)}")
+    
+    response = requests.delete(delete_url, headers=headers, json=delete_data)
+    print(f"删除状态码: {response.status_code}")
+    print(f"响应内容: {response.text}")
+
+if __name__ == "__main__":
+    test_delete_group()

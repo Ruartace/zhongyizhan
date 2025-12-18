@@ -1,0 +1,26 @@
+{
+  "performance_form_id": 1,
+  "group_id": 2,
+  "title": "我的声乐作品草稿",
+  "description": "这是一个暂存的作品描述",
+  "duration_minutes": 3,
+  "duration_seconds": 45,
+  "contact_name": "联系人姓名",
+  "contact_phone": "13800138000",
+  "contact_address": "联系地址",
+  "performer_count": 1,
+  "has_read_terms": true,
+  "participants": [
+    {
+      "role": "performer",
+      "name": "张三",
+      "id_card": "110101199001011234",
+      "ethnicity": "汉族",
+      "age": 25,
+      "gender": "male",
+      "grade": "高级",
+      "student_id": "2020001",
+      "contact": "13900139000"
+    }
+  ]
+}
