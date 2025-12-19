@@ -390,7 +390,6 @@ def update_achievement_category(request):
     }, status=status.HTTP_405_METHOD_NOT_ALLOWED)
 
 @csrf_exempt
-@user_passes_test(is_admin)
 def get_achievement_categories(request):
     """获取作品分类 (使用原始SQL)"""
     category_id = request.GET.get('id')

@@ -205,8 +205,8 @@ DEFAULT_FILE_STORAGE = 'utils.oss.OSSStorage'  # 使用自定义的OSS存储后�
 
 # OSS配置信息（实际项目中应该使用环境变量）
 OSS_CONFIG = {
-    "ACCESS_KEY_ID": os.environ.get("OSS_ACCESS_KEY_ID", ""),
-    "ACCESS_KEY_SECRET": os.environ.get("OSS_ACCESS_KEY_SECRET", ""),
+    "ACCESS_KEY_ID": "LTAI5tAvEGgwvZ4NxQmR75UF",
+    "ACCESS_KEY_SECRET": "sJInR7VOj9VXJnnNBgYf2sedTQ1zqm",
     "ENDPOINT": "oss-cn-chengdu.aliyuncs.com",
     "BUCKET_NAME": "oss-jyh-project",
     "CDN_DOMAIN": "",

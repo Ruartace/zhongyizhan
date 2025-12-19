@@ -316,7 +316,6 @@ def update_calligraphy_category(request):
 
 @csrf_exempt
 @login_required
-@user_passes_test(is_admin)
 def get_calligraphy_categories(request):
     """获取作品分类 (使用原始SQL)"""
     category_id = request.GET.get('id')

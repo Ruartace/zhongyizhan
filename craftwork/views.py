@@ -352,7 +352,6 @@ def update_craftwork_type(request):
 
 
 @csrf_exempt
-@user_passes_test(is_admin)
 def get_craftwork_types(request):
     """获取作品类型"""
     type_id = request.GET.get('id')
@@ -617,7 +616,6 @@ def update_craftwork_category(request):
 
 
 @csrf_exempt
-@user_passes_test(is_admin)
 def get_craftwork_categories(request):
     """获取作品分类"""
     category_id = request.GET.get('id')
